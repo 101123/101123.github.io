@@ -112,8 +112,7 @@ the viewport. Posts without diagrams only run a small loader; they do not downlo
 Without JavaScript, the diagram source remains readable. Invalid diagrams also keep their source and log an error.
 Wide diagrams scroll horizontally on small screens. Use `accTitle` and `accDescr` for screen-reader descriptions.
 
-The about page is also markdown, at `src/content/page/about.md`. Showcase entries are typed objects in
-`src/data/showcase.ts`; empty the array and the Showcase tab is hidden automatically.
+The about page is also markdown, at `src/content/page/about.md`.
 
 ## Project layout
 
@@ -124,7 +123,6 @@ src/
   content/
     post/*.md           # blog posts
     page/about.md       # about page
-  data/showcase.ts      # showcase entries (or empty for none)
   components/           # blog/, layout/
   layouts/              # Base.astro, BlogPost.astro
   pages/                # routes (incl. /og-image, /posts pagination, /tags, rss)

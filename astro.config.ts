@@ -15,13 +15,13 @@ import partytown from "@astrojs/partytown";
 import remarkDirective from "remark-directive";
 import remarkMath from "remark-math";
 import { rehypeBasePath } from "./src/plugins/rehype-base-path";
+import { rehypeImageCaptions } from "./src/plugins/rehype-image-captions";
 import { remarkAdmonitions } from "./src/plugins/remark-admonitions";
 import { remarkReadingTime } from "./src/plugins/remark-reading-time";
 import { remarkMermaid } from "./src/plugins/remark-mermaid";
 
 import rehypeExternalLinks from "rehype-external-links";
 import rehypeKatex from "rehype-katex";
-import rehypeUnwrapImages from "rehype-unwrap-images";
 
 // Defaults to root; the deploy workflow sets BASE_PATH for subpath hosts
 // (GitHub Pages project sites). See "Base path" in the README.
@@ -29,7 +29,7 @@ const BASE_PATH = process.env.BASE_PATH || "/";
 const START_URL = BASE_PATH.endsWith("/") ? BASE_PATH : `${BASE_PATH}/`;
 
 export default defineConfig({
-	site: "https://anjay-goel.github.io",
+	site: "https://101123.github.io",
 	base: BASE_PATH,
 	image: {
 		domains: ["webmention.io"],
@@ -94,7 +94,7 @@ export default defineConfig({
 	markdown: {
 		processor: unified({
 			rehypePlugins: [
-				rehypeUnwrapImages,
+				rehypeImageCaptions,
 				[rehypeBasePath, { base: BASE_PATH }],
 				// rehype-katex must run before rehype-external-links so the latter
 				// doesn't rewrite anchors inside katex's emitted DOM.

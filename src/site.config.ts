@@ -2,7 +2,7 @@ import type { SiteConfig } from "@/types";
 import type { AstroExpressiveCodeOptions } from "astro-expressive-code";
 
 export const siteConfig: SiteConfig = {
-	author: "Your Name",
+	author: "101123",
 	date: {
 		locale: "en-US",
 		options: {
@@ -19,9 +19,9 @@ export const siteConfig: SiteConfig = {
 	title: "Astro Sienna",
 	hideThemeCredit: false,
 	profile: {
-		name: "John Doe",
+		name: "101123",
 		email: "john@example.com",
-		github: "https://github.com/example",
+		github: "https://github.com/101123",
 		linkedin: "https://www.linkedin.com/in/example/",
 		jobTitle: "Software Engineer",
 		employer: "Example Inc.",
@@ -51,10 +51,6 @@ export const menuLinks: { path: string; title: string }[] = [
 	{
 		path: "/posts/",
 		title: "Posts",
-	},
-	{
-		path: "/showcase/",
-		title: "Showcase",
 	},
 	{
 		path: "/about/",

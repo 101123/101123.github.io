@@ -124,6 +124,10 @@ const giscusThemes = import.meta.env.PROD
 			<article class="post-article">
 				<slot />
 			</article>
+			<div class="image-lightbox" id="image-lightbox" aria-hidden="true" role="dialog" aria-modal="true">
+				<button class="image-lightbox__close" type="button" aria-label="Close image">×</button>
+				<img class="image-lightbox__image" alt="" />
+			</div>
 			<Mermaid />
 
 			<ShareButtons title={title} url={postUrl} description={description} />
@@ -463,9 +467,6 @@ const giscusThemes = import.meta.env.PROD
 		word-wrap: break-word;
 		overflow-wrap: anywhere;
 	}
-	.post-article > p + p {
-		text-indent: 1.5em;
-	}
 	.post-article > p:first-of-type::first-letter {
 		font-family: var(--font-serif);
 		font-style: italic;
@@ -758,14 +759,16 @@ const giscusThemes = import.meta.env.PROD
 	}
 	.post-article figure img {
 		width: 100%;
+		cursor: zoom-in;
 	}
 	.post-article figcaption {
 		font-family: var(--font-serif);
-		font-style: italic;
+		font-style: normal;
 		font-size: 14.5px;
 		color: hsl(var(--theme-text) / 0.72);
 		margin-top: 12px;
 		line-height: 1.5;
+		text-align: center;
 	}
 	.post-article figcaption .label {
 		font-family: var(--font-mono);
@@ -837,7 +840,99 @@ const giscusThemes = import.meta.env.PROD
 		outline-offset: 3px;
 		border-radius: 3px;
 	}
+
+	.image-lightbox {
+		position: fixed;
+		inset: 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: 32px;
+		background: rgba(10, 10, 11, 0.82);
+		backdrop-filter: blur(6px);
+		opacity: 0;
+		pointer-events: none;
+		transition: opacity 0.2s ease;
+		z-index: 200;
+	}
+	.image-lightbox.is-open {
+		opacity: 1;
+		pointer-events: auto;
+	}
+	.image-lightbox__image {
+		max-width: min(92vw, 1200px);
+		max-height: 90vh;
+		width: auto;
+		height: auto;
+		object-fit: contain;
+		border-radius: 8px;
+		border: 1px solid rgba(255, 255, 255, 0.12);
+		box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+	}
+	.image-lightbox__close {
+		position: absolute;
+		top: 16px;
+		right: 16px;
+		width: 42px;
+		height: 42px;
+		border: 1px solid rgba(255, 255, 255, 0.14);
+		border-radius: 999px;
+		background: rgba(17, 17, 18, 0.82);
+		color: white;
+		font-size: 28px;
+		line-height: 1;
+		cursor: pointer;
+	}
+	.image-lightbox__close:hover {
+		background: rgba(20, 20, 22, 0.96);
+	}
+	@media (max-width: 720px) {
+		.image-lightbox {
+			padding: 20px;
+		}
+		.image-lightbox__close {
+			top: 12px;
+			right: 12px;
+		}
+	}
 </style>
+
+<script is:inline>
+	const lightbox = document.getElementById('image-lightbox');
+	const lightboxImage = lightbox?.querySelector('.image-lightbox__image');
+	const closeButton = lightbox?.querySelector('.image-lightbox__close');
+
+	if (lightbox && lightboxImage && closeButton) {
+		const openLightbox = (img) => {
+			if (!img?.src) return;
+			lightboxImage.src = img.src;
+			lightboxImage.alt = img.alt || '';
+			lightbox.classList.add('is-open');
+			lightbox.setAttribute('aria-hidden', 'false');
+			document.body.style.overflow = 'hidden';
+		};
+
+		const closeLightbox = () => {
+			lightbox.classList.remove('is-open');
+			lightbox.setAttribute('aria-hidden', 'true');
+			document.body.style.overflow = '';
+		};
+
+		document.querySelectorAll('.post-article figure img').forEach((img) => {
+			img.addEventListener('click', () => openLightbox(img));
+		});
+
+		closeButton.addEventListener('click', closeLightbox);
+		lightbox.addEventListener('click', (event) => {
+			if (event.target === lightbox) closeLightbox();
+		});
+		document.addEventListener('keydown', (event) => {
+			if (event.key === 'Escape' && lightbox.classList.contains('is-open')) {
+				closeLightbox();
+			}
+		});
+	}
+</script>
 
 {comments && (
 	<script is:inline define:vars={{ comments, giscusThemes }}>
